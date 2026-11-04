@@ -143,25 +143,7 @@
   .read .tag { align-self: flex-start; font-size: 12.5px; font-weight: 700; color: #178a3c; background: #e4f3e6; border-radius: 999px; padding: 4px 11px; }
   .read h3 { margin: 0; font-size: 18px; line-height: 1.35; font-weight: 700; }
   .read .more { margin-top: auto; font-size: 14.5px; font-weight: 600; color: #178a3c; }
-  .play-dlg { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; padding: 16px; background: transparent; overflow-y: auto; -webkit-overflow-scrolling: touch; color: #10231a; }
-  .play-dlg[open] { display: flex; }
-  .play-dlg::backdrop { background: rgba(10, 21, 18, 0.55); }
-  .play-card { position: relative; margin: auto; max-width: 560px; width: 100%; background: #fff; border-radius: 26px; box-shadow: 0 24px 60px rgba(16, 35, 26, 0.28); }
-  .play-in { padding: 34px 34px 28px; }
-  .play-x { position: sticky; top: 14px; float: right; margin: 14px 14px -52px 0; z-index: 2; width: 38px; height: 38px; border: 0; border-radius: 50%; background: #f0f5f1; font-size: 20px; color: #3d5548; cursor: pointer; }
-  .play-in h2 { margin: 0 0 10px; font-size: 26px; letter-spacing: -0.02em; padding-right: 36px; }
-  .play-in p { margin: 0 0 14px; font-size: 15.5px; line-height: 1.55; color: #3d5548; }
-  .play-steps { margin: 18px 0 8px; padding: 0; list-style: none; display: grid; gap: 12px; counter-reset: st; }
-  .play-steps li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: #24392e; counter-increment: st; }
-  .play-steps li::before { content: counter(st); flex: none; width: 26px; height: 26px; border-radius: 50%; background: #e4f3e6; color: #178a3c; font-weight: 700; font-size: 14px; display: grid; place-items: center; }
-  .play-steps a.pbtn { display: inline-flex; margin-top: 6px; height: 40px; align-items: center; padding: 0 16px; border-radius: 10px; background: linear-gradient(100deg, #2ab54a, #178a3c); color: #fff; font-weight: 700; font-size: 14.5px; }
-  .play-steps a.pbtn:hover { text-decoration: none; filter: brightness(1.06); }
-  .play-note { font-size: 13.5px !important; color: #5b7065 !important; }
-  .play-close { display: block; width: 100%; margin-top: 16px; height: 44px; border: 0; border-radius: 12px; background: #f0f5f1; color: #24392e; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
-  .play-close:hover { background: #e4ece6; }
-  .play-alt { margin-top: 18px; padding-top: 16px; border-top: 1px solid #e4ece6; font-size: 14.5px; color: #3d5548; }
   @media (max-width: 600px) { .cmd { flex-direction: column; } .cmd-copy { height: 42px; } }
-  @media (max-width: 600px) { .play-in { padding: 26px 20px 22px; } .play-in h2 { font-size: 22px; } }
   @media (max-width: 900px) {
     .reads-grid { grid-template-columns: 1fr; }
     .reads-head h2 { font-size: 28px; }
@@ -225,11 +207,11 @@
     <div class="cta-row">
       <a class="cta" id="dl-mac" href="https://github.com/moznoazachem/giga-pisar/releases/latest/download/GigaPisar.dmg">Скачать для macOS</a>
       <a class="cta cta-alt" id="dl-win" href="https://github.com/moznoazachem/giga-pisar-win/releases/latest/download/GigaPisar-Setup.exe">Скачать для Windows <span class="beta">бета</span></a>
-      <a class="cta cta-alt" id="dl-android" href="https://github.com/moznoazachem/giga-pisar-android/releases/latest/download/GigaPisar.apk">Скачать для Android <span class="beta">бета</span></a>
+      <a class="cta cta-alt" id="dl-android" href="https://play.google.com/store/apps/details?id=ru.gigapisar">Скачать для Android</a>
       <a href="https://github.com/moznoazachem/giga-pisar" style="font-size: 16px; font-weight: 600;">Исходники →</a>
     </div>
     <p class="note" id="win-note">Версия для Windows только вышла и обкатывается. При запуске установщика Windows покажет окно «Система защитила ваш компьютер»: нажмите «Подробнее», затем «Выполнить в любом случае».</p>
-    <p class="note" id="android-note">Для Android: скачайте файл и откройте его. Телефон спросит разрешение устанавливать приложения и может предупредить, что приложение неизвестное: это нормально для программ не из Google Play. <a href="#android">Как установить, по шагам →</a></p>
+    <p class="note" id="android-note">Для Android: Писарь теперь в Google Play, ставится как обычное приложение. Если магазина нет, есть <a href="https://github.com/moznoazachem/giga-pisar-android/releases/latest/download/GigaPisar.apk">файл APK</a>. <a href="#android">Как настроить, по шагам →</a></p>
     <div class="wave" aria-hidden="true">
       <i style="height: 34px; background: linear-gradient(180deg, #a8e063, #1fa03a); animation-delay: -0.2s;"></i>
       <i style="height: 62px; background: linear-gradient(180deg, #a8e063, #1fa03a); animation-delay: -0.5s;"></i>
@@ -322,16 +304,15 @@
       <p>Держите громкость вниз в любом поле ввода и говорите. Отпустили, и текст на месте. Или жмите круглую зелёную кнопку поверх приложений. Распознаёт прямо на телефоне, без интернета. А Мозг по ключу причешет текст и выполнит команду «Писарь, переведи на английский».</p>
     </div>
     <ol class="steps">
-      <li><b>Скачайте APK.</b> Кнопка «Скачать для Android» наверху или <a href="https://github.com/moznoazachem/giga-pisar-android/releases/latest">страница выпусков</a>. Файл около 60 МБ.</li>
-      <li><b>Откройте скачанный файл.</b> Телефон попросит разрешить установку приложений из браузера или из Telegram, если качали оттуда. Разрешите.</li>
-      <li><b>Play Защита может предупредить,</b> что приложение неизвестное. Так бывает со всеми программами не из Google Play. Нажмите «Подробнее» и «Всё равно установить».</li>
+      <li><b>Установите из Google Play.</b> <a href="https://play.google.com/store/apps/details?id=ru.gigapisar">Страница Писаря в магазине</a>: без файлов и предупреждений, обновления приходят сами.</li>
+      <li><b>Нет Google Play?</b> Скачайте <a href="https://github.com/moznoazachem/giga-pisar-android/releases/latest/download/GigaPisar.apk">файл APK</a> (около 60 МБ) и откройте его. Телефон попросит разрешить установку из браузера, а Play Защита может предупредить, что приложение неизвестное: нажмите «Подробнее» и «Всё равно установить».</li>
       <li><b>Откройте Гига Писаря.</b> Мастер проведёт по трём шагам: разрешить микрофон, включить Писаря в «Специальных возможностях», скачать модель распознавания (225 МБ, лучше по Wi-Fi).</li>
       <li><b>Если Android пишет «Ограниченная настройка»</b> или «доступ запрещён», когда включаете Писаря в «Специальных возможностях», смотрите блок ниже. Это самое частое место, где все застревают.</li>
       <li><b>На Xiaomi, Redmi и Poco</b> включите для Писаря «Автозапуск» и снимите ограничения батареи в настройках приложения, иначе система может выключать его после блокировки экрана.</li>
     </ol>
     <div class="restricted">
       <h3>Как снять «Ограниченную настройку»</h3>
-      <p>Android так защищает приложения, скачанные не из Google Play. Разрешение прячется в меню из трёх точек в свойствах приложения. Сначала попробуйте включить Писаря в «Специальных возможностях» один раз, чтобы Android показал это предупреждение: без этого нужного пункта в меню не будет.</p>
+      <p>Android так защищает приложения, поставленные из файла, а не из Google Play. Если ставили из магазина, этого окна не будет. Разрешение прячется в меню из трёх точек в свойствах приложения. Сначала попробуйте включить Писаря в «Специальных возможностях» один раз, чтобы Android показал это предупреждение: без этого нужного пункта в меню не будет.</p>
       <div class="shots">
         <figure>
           <div class="ph">
@@ -366,7 +347,7 @@
       </div>
       <p class="restricted-note">На разных телефонах пункты называются чуть по-разному: «Разрешить ограниченные настройки», «Allow restricted settings». На Xiaomi меню может быть внизу экрана, а не сверху.</p>
     </div>
-    <p class="android-foot">Код открыт: <a href="https://github.com/moznoazachem/giga-pisar-android">giga-pisar-android</a>. Обновления ставятся поверх, настройки и модель сохраняются.</p>
+    <p class="android-foot">Код открыт: <a href="https://github.com/moznoazachem/giga-pisar-android">giga-pisar-android</a>. Обновления приходят из Google Play или ставятся поверх файла, настройки и модель сохраняются.</p>
   </section>
 
   <section class="server linux">
@@ -451,37 +432,6 @@
   } else if (!android) {
     document.getElementById('win-note').style.display = 'none';
   }
-</script>
-<dialog class="play-dlg" id="play-dlg">
-  <div class="play-card">
-  <button class="play-x" type="button" aria-label="Закрыть" data-close>×</button>
-  <div class="play-in">
-    <h2>Писарь едет в Google Play</h2>
-    <p>Google уже проверил Писаря и пустил в закрытый тест. Чтобы его выпустили для всех и ставить можно было без файлов и предупреждений, Google просит 12 тестеров, которые пользуются приложением 14 дней подряд.</p>
-    <p>Если не сложно, станьте одним из них. Это пять шагов:</p>
-    <ol class="play-steps">
-      <li><div><b>Вступите в группу тестеров.</b> Нажмите кнопку, откроется страница группы Google. Нажмите на ней «Вступить в группу» (Join group). Если Google попросит войти, войдите в тот аккаунт, что стоит в Google Play на вашем телефоне.<br><a class="pbtn" href="https://groups.google.com/g/gigapisar-testers" target="_blank" rel="noopener">Открыть группу</a></div></li>
-      <li><div><b>Станьте тестировщиком.</b> Через минуту после вступления нажмите кнопку ниже. Откроется страница Google Play, на ней нажмите «Стать тестировщиком» (Become a tester). Появится надпись, что вы стали тестировщиком.<br><a class="pbtn" href="https://play.google.com/apps/testing/ru.gigapisar" target="_blank" rel="noopener">Открыть страницу теста</a></div></li>
-      <li><div><b>Установите Писаря.</b> На той же странице нажмите ссылку на Google Play и затем «Установить». Если Play пишет «Не найдено», подождите 15–30 минут: Google не сразу открывает приложение новым тестерам.</div></li>
-      <li><div><b>Настройте.</b> Откройте Писаря и пройдите три шага: микрофон, специальные возможности, загрузка модели.</div></li>
-      <li><div><b>Пользуйтесь две недели.</b> Хотя бы раз в день надиктуйте что-нибудь: сообщение, заметку, письмо. Не удаляйте приложение и не выходите из теста 14 дней, иначе Google вас не засчитает.</div></li>
-    </ol>
-    <p class="play-note">Главное: все шаги под одним аккаунтом Google, тем же, что в Google Play на телефоне. Если Писарь уже стоит с сайта, удалять не нужно, версия из Play встанет поверх.</p>
-    <div class="play-alt">Не хочется? <a id="play-apk" href="https://github.com/moznoazachem/giga-pisar-android/releases/latest/download/GigaPisar.apk">Скачать файл, как раньше</a> · <a href="#android" data-close>как установить</a></div>
-    <button class="play-close" type="button" data-close>Закрыть</button>
-  </div>
-  </div>
-</dialog>
-<script>
-  // The Android button offers the Google Play test first; the file is one tap away.
-  (function () {
-    var b = document.getElementById('dl-android'), d = document.getElementById('play-dlg');
-    if (!b || !d || typeof d.showModal !== 'function') return;
-    b.addEventListener('click', function (e) { e.preventDefault(); d.showModal(); });
-    d.addEventListener('click', function (e) {
-      if (e.target === d || e.target.closest('[data-close]')) d.close();
-    });
-  })();
 </script>
 <script>
 document.querySelectorAll('.cmd-copy').forEach(function (b) {
